@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musnad Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bungee&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* arcade malam: navy dalam, emas = musnad ilaih, biru es = musnad, merah muda = bahaya */
+:root{--bg:#070b14;--bg2:#141c3a;--card:#111a33;--card2:#1a2650;--gold:#ffd166;--gold2:#fff0b8;--ice:#7fdcff;--hot:#ff5d8f;--ok:#5be39a;--ink:#f6f1e4;--mut:#9aa8c9;--line:#2e3d73;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);background-image:radial-gradient(circle at 20% 0%,#2b2f7a55 0,transparent 45%),radial-gradient(circle at 90% 30%,#ff5d8f22 0,transparent 40%),linear-gradient(180deg,#070b14,#10183a 60%,#1a2350);background-attachment:fixed;color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.5;padding-block:14px 36px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));overflow-x:hidden}
+.app{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sec{display:flex;flex-direction:column;gap:14px;width:100%}
+.hidden{display:none!important}
+.ar{font-family:Amiri,'Traditional Arabic',serif;direction:rtl}
+.bg{font-family:Bungee,Poppins,sans-serif;letter-spacing:.02em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tg{display:flex;gap:8px}
+.ic{width:42px;height:42px;border-radius:14px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #0a1026;transition:transform .08s,box-shadow .08s}
+.ic:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1026}
+.ic[aria-pressed=false]{opacity:.45}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+/* menu */
+.logo{text-align:center;padding-top:6px}
+.logo .a{font-size:38px;line-height:1.5;color:var(--gold);text-shadow:0 4px 0 #8a5a00,0 0 28px #ffd16655}
+.logo h1{margin:0;font-size:34px;line-height:1.1;color:var(--ink);text-shadow:0 4px 0 #2b2f7a,0 0 24px #7fdcff44;text-wrap:balance}
+.logo h1 em{font-style:normal;color:var(--ice)}
+.logo p{margin:8px 0 0;color:var(--mut);font-size:14px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role{background:var(--card);border:3px solid var(--ice);border-radius:22px;padding:12px 10px;text-align:center;min-width:0;box-shadow:0 5px 0 #0a1026}
+.role.g{border-color:var(--gold)}
+.role .ar{font-size:28px;line-height:1.7;color:var(--ice)}
+.role.g .ar{color:var(--gold)}
+.role p{margin:0;font-size:12.5px;color:var(--mut)}
+.modes{display:flex;flex-direction:column;gap:12px}
+.mode{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:3px solid #fff3;border-radius:22px;padding:14px 16px;font-family:inherit;color:#0b1020;cursor:pointer;box-shadow:0 7px 0 var(--sh);transition:transform .08s,box-shadow .08s;background:var(--bgc)}
+.mode:active{transform:translateY(5px);box-shadow:0 2px 0 var(--sh)}
+.mode[data-mode=musnad]{--bgc:linear-gradient(135deg,#7fdcff,#4aa9ff);--sh:#1f5fa8}
+.mode[data-mode=ilaih]{--bgc:linear-gradient(135deg,#ffe28a,#ffb703);--sh:#9a6500}
+.mode[data-mode=campur]{--bgc:linear-gradient(135deg,#ff9ec0,#ff5d8f);--sh:#a3194d}
+.mode .n{flex:none;width:54px;height:54px;border-radius:16px;background:#0b1020;color:#fff;display:grid;place-items:center;font-size:22px}
+.mode b{display:block;font-size:19px;line-height:1.2}
+.mode span{display:block;font-size:12.5px;opacity:.8;font-weight:500}
+.mode i{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;background:#0b102022;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.relax{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mut);font-size:14px;cursor:pointer}
+.relax input{width:22px;height:22px;accent-color:var(--gold)}
+/* HUD */
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.hearts{display:flex;gap:4px}
+.heart{width:26px;height:26px;fill:var(--hot);filter:drop-shadow(0 0 6px #ff5d8f88);transition:transform .2s,opacity .2s}
+.heart.off{fill:#2e3d73;filter:none;transform:scale(.8)}
+.stage{text-align:center;font-size:12px;color:var(--gold)}
+.stage b{display:block;font-size:11px;color:var(--mut);font-family:Poppins;font-weight:500;letter-spacing:.1em}
+.score{text-align:right;font-size:24px;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1}
+.score small{display:block;font-family:Poppins;font-size:10px;color:var(--mut);letter-spacing:.12em}
+.prog{display:flex;align-items:center;gap:10px}
+.track{flex:1;height:12px;border-radius:99px;background:#0c1431;border:2px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--ice),var(--gold));transition:width .35s}
+.cnt{font-size:13px;color:var(--mut);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.tm{height:16px;border-radius:99px;background:#0c1431;border:2px solid var(--line);overflow:hidden}
+.tmf{height:100%;width:100%;background:var(--ok);border-radius:99px;transform-origin:left}
+.tmf.low{background:var(--hot)}
+.combo{align-self:center;min-height:34px;display:flex;align-items:center}
+.cb{font-size:15px;background:var(--hot);color:#fff;border-radius:99px;padding:5px 16px;box-shadow:0 4px 0 #a3194d;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+/* soal */
+.board{display:flex;gap:12px;align-items:stretch}
+.mas{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:8px 4px}
+.mas svg{width:70px;height:70px}
+.mas.happy{animation:hop .5s}
+.mas.sad{animation:wob .5s}
+@keyframes hop{30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+@keyframes wob{25%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+.ask{flex:1;border-radius:22px;padding:10px 12px;text-align:center;font-weight:600;font-size:15px;color:#0b1020;box-shadow:0 5px 0 var(--sh);min-width:0}
+.ask.m{background:linear-gradient(135deg,#7fdcff,#4aa9ff);--sh:#1f5fa8}
+.ask.i{background:linear-gradient(135deg,#ffe28a,#ffb703);--sh:#9a6500}
+.ask .ar{display:block;font-size:32px;line-height:1.5;color:#0b1020}
+.ask small{display:block;font-weight:500;font-size:12px;opacity:.8}
+.sent{position:relative;background:var(--card);border:3px solid var(--line);border-radius:28px;padding:22px 12px 16px;box-shadow:0 6px 0 #0a1026}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;direction:rtl}
+.chip{position:relative;background:var(--card2);border:3px solid #4a5da0;color:var(--ink);border-radius:20px;padding:4px 16px 28px;font-family:Amiri,serif;font-size:40px;line-height:1.7;cursor:pointer;min-width:80px;box-shadow:0 6px 0 #0a1026;transition:transform .08s,box-shadow .08s,background .15s}
+.chip:hover:not(:disabled){border-color:var(--gold)}
+.chip:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 #0a1026}
+.chip:disabled{cursor:default}
+.chip .tag{position:absolute;left:0;right:0;bottom:6px;font:600 11.5px Poppins,sans-serif;direction:ltr;color:var(--mut);opacity:0;transition:opacity .2s}
+.chip.show .tag{opacity:1}
+.chip.mm.show{border-color:var(--ice)}.chip.mm.show .tag{color:var(--ice)}
+.chip.ii.show{border-color:var(--gold)}.chip.ii.show .tag{color:var(--gold)}
+.chip.right{color:#0b1020;box-shadow:0 6px 0 #14804b,0 0 26px #5be39a88;background:var(--ok);border-color:#c8ffe0}
+.chip.right .tag{color:#0b1020!important}
+.chip.wrong,.chip.wrong.show{background:#4b1830;border-color:var(--hot);animation:shk .4s}
+.chip.right.show{border-color:#c8ffe0}
+.chip.dim{opacity:.45}
+@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.tr{margin:14px 0 0;text-align:center;color:var(--mut);font-size:14.5px}
+.fly{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:28px;color:var(--gold2);text-shadow:0 3px 0 #8a5a00;pointer-events:none;animation:rise 1s ease-out forwards}
+.fly.neg{color:var(--hot);text-shadow:0 3px 0 #5a0f2a}
+@keyframes rise{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-60px) scale(1.2)}}
+.fb{border-radius:22px;padding:14px 16px;background:var(--card);border:3px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--hot)}
+.fb h3{margin:0 0 6px;font-size:17px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--hot)}
+.fb p{margin:0;font-size:14.5px;color:#dfe5f7}
+.fb p+p{margin-top:6px;font-size:13px;color:var(--mut)}
+.aq{font-family:Amiri,serif;font-size:1.35em;color:var(--gold2);padding:0 2px}
+.btn{width:100%;background:linear-gradient(135deg,#ffe28a,#ffb703);color:#0b1020;border:3px solid #fff4;border-radius:20px;padding:14px;font:400 18px Bungee,Poppins,sans-serif;cursor:pointer;box-shadow:0 7px 0 #9a6500;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #9a6500}
+.btn.alt{background:var(--card);color:var(--gold);border-color:var(--line);box-shadow:0 6px 0 #0a1026}
+.btn.alt:active{box-shadow:0 1px 0 #0a1026}
+.hint{background:none;border:0;color:var(--ice);font:500 13.5px Poppins,sans-serif;text-decoration:underline;cursor:pointer;align-self:center}
+.hintbox{font-size:13.5px;color:#dfe5f7;background:var(--card);border-radius:18px;padding:12px 16px;border:2px dashed var(--line)}
+/* hasil */
+.res{text-align:center;align-items:center}
+.stars{display:flex;gap:8px;justify-content:center}
+.stars svg{width:62px;height:62px;fill:#2e3d73;stroke:#0a1026;stroke-width:2;stroke-linejoin:round;transform:scale(.8)}
+.stars svg.on{fill:var(--gold);filter:drop-shadow(0 0 14px #ffd166aa);animation:pop .5s both}
+.rank{font-size:26px;color:var(--ink);text-shadow:0 3px 0 #2b2f7a}
+.big{font-size:70px;line-height:1;color:var(--gold2);text-shadow:0 5px 0 #8a5a00;font-variant-numeric:tabular-nums}
+.sub{margin:0;color:var(--mut);font-size:14.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.grid3 div{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 4px}
+.grid3 b{display:block;font-size:22px;color:var(--gold2)}
+.grid3 span{font-size:12px;color:var(--mut)}
+.share{width:100%;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:12px;font:13.5px Poppins,sans-serif;color:var(--ink);resize:none}
+.foot{text-align:center;color:var(--mut);font-size:12.5px}
+.dot{position:fixed;width:11px;height:11px;border-radius:3px;pointer-events:none;z-index:9;animation:fl 1.3s ease-out forwards}
+@keyframes fl{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.shake{animation:shk .4s}
+@media (max-width:420px){.chip{font-size:34px;padding-inline:12px;min-width:68px}.logo h1{font-size:28px}.mas{width:70px}.mas svg{width:58px;height:58px}.ask .ar{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script data-goatcounter="https://musnadquest.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="brand">@khalidmr_ &middot; Seri Balaghah</div>
+    <div class="tg">
+      <button class="ic" id="mus" type="button" aria-pressed="true" aria-label="Musik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+      <button class="ic" id="sfx" type="button" aria-pressed="true" aria-label="Efek suara"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    </div>
+  </div>
+
+  <section id="menu" class="sec">
+    <div class="logo"><div class="ar a">اَلْمُسْنَدُ وَالْمُسْنَدُ إِلَيْهِ</div><h1 class="bg">Musnad <em>Quest</em></h1><p>Tebak peran kata sebelum waktu habis.</p></div>
+    <div class="roles">
+      <div class="role g"><div class="ar">اَلْمُسْنَدُ إِلَيْهِ</div><p>pokok pembicaraan, yang dibicarakan</p></div>
+      <div class="role"><div class="ar">اَلْمُسْنَدُ</div><p>apa yang dikatakan tentang pokok itu</p></div>
+    </div>
+    <div class="modes">
+      <button class="mode" type="button" data-mode="musnad"><span class="n bg">15</span><div><b class="bg">Tebak Musnad</b><span>Ketuk kata yang dikatakan tentang pokok</span></div><i id="b_musnad"></i></button>
+      <button class="mode" type="button" data-mode="ilaih"><span class="n bg">15</span><div><b class="bg">Tebak Musnad Ilaih</b><span>Ketuk kata yang menjadi pokok</span></div><i id="b_ilaih"></i></button>
+      <button class="mode" type="button" data-mode="campur"><span class="n bg">30</span><div><b class="bg">Campur</b><span>Semua soal, urutan diacak</span></div><i id="b_campur"></i></button>
+    </div>
+    <label class="relax"><input type="checkbox" id="relax"> Mode santai: tanpa batas waktu dan tanpa nyawa</label>
+    <p class="sub" style="text-align:center">Jawab cepat dan beruntun untuk poin lebih besar. Ada 5 nyawa, 15 detik tiap soal.</p>
+  </section>
+
+  <section id="quiz" class="sec hidden">
+    <div class="hud"><div class="hearts" id="hearts"></div><div class="stage bg" id="stage"><b>STAGE</b>1</div><div class="score bg" id="sc"><small>SKOR</small>0</div></div>
+    <div class="prog"><button class="ic" id="quit" type="button" aria-label="Kembali ke menu" style="width:36px;height:36px;border-radius:12px"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="track"><div class="fill" id="fill"></div></div><div class="cnt" id="cnt">1/15</div></div>
+    <div class="tm" id="tmw"><div class="tmf" id="tmf"></div></div>
+    <div class="combo bg" id="combo"></div>
+    <div class="board"><div class="mas" id="mas"></div><div class="ask" id="ask"></div></div>
+    <div class="sent" id="sent"><div class="words" id="words"></div><p class="tr" id="tr"></p></div>
+    <button class="hint" id="hbtn" type="button">Lupa bedanya? Lihat petunjuk</button>
+    <div class="hintbox hidden" id="hbox"><b>Musnad ilaih</b> = pokok pembicaraan, yang sedang dibicarakan.<br><b>Musnad</b> = apa yang dikatakan tentang pokok itu.<br>Yang dilihat peran katanya, bukan urutannya.</div>
+    <div class="fb hidden" id="fb"></div>
+    <button class="btn hidden" id="next" type="button">Lanjut</button>
+  </section>
+
+  <section id="result" class="sec res hidden">
+    <div class="stars" id="stars"></div>
+    <div class="rank bg" id="rank"></div>
+    <div class="big bg" id="rscore">0</div>
+    <p class="sub" id="rline"></p>
+    <div class="grid3"><div><b class="bg" id="r1">0</b><span>benar</span></div><div><b class="bg" id="r2">0</b><span>combo terbaik</span></div><div><b class="bg" id="r3">0%</b><span>ketepatan</span></div></div>
+    <textarea class="share" id="share" rows="3" readonly aria-label="Teks hasil untuk dibagikan"></textarea>
+    <button class="btn" id="copy" type="button">Salin hasil</button>
+    <button class="btn alt" id="again" type="button">Main lagi</button>
+    <button class="btn alt" id="home" type="button">Pilih mode lain</button>
+  </section>
+
+  <div class="foot">Latihan dari Episode 18 &middot; Ilmu Ma&rsquo;ani, bab Khobar dan Insya&rsquo;</div>
+</div>
+
+<script>
+/* w = kata-kata, m = indeks musnad, i = indeks musnad ilaih, note = kata pelengkap */
+const A=[
+{w:["الشَّمْسُ","مُضِيئَةٌ"],m:1,i:0,id:"Matahari itu bercahaya."},
+{w:["العِلْمُ","نَافِعٌ"],m:1,i:0,id:"Ilmu itu bermanfaat."},
+{w:["حَضَرَ","الأَمِيرُ"],m:0,i:1,id:"Pangeran telah hadir."},
+{w:["زَيْدٌ","قَائِمٌ"],m:1,i:0,id:"Zaid berdiri."},
+{w:["قَامَ","زَيْدٌ"],m:0,i:1,id:"Zaid telah berdiri."},
+{w:["المَسْجِدُ","وَاسِعٌ"],m:1,i:0,id:"Masjid itu luas."},
+{w:["طَلَعَ","القَمَرُ"],m:0,i:1,id:"Bulan telah terbit."},
+{w:["البَابُ","مَفْتُوحٌ"],m:1,i:0,id:"Pintu itu terbuka."},
+{w:["كَتَبَ","زَيْدٌ","الدَّرْسَ"],m:0,i:1,id:"Zaid menulis pelajaran.",note:"الدَّرْسَ"},
+{w:["الطَّالِبُ","مُجْتَهِدٌ"],m:1,i:0,id:"Siswa itu rajin."},
+{w:["نَجَحَ","الطَّالِبُ"],m:0,i:1,id:"Siswa itu berhasil."},
+{w:["اللَّهُ","غَفُورٌ"],m:1,i:0,id:"Allah Maha Pengampun."},
+{w:["الكِتَابُ","مُفِيدٌ"],m:1,i:0,id:"Buku itu bermanfaat."},
+{w:["سَافَرَ","الأُسْتَاذُ"],m:0,i:1,id:"Ustadz telah bepergian."},
+{w:["الجَوُّ","بَارِدٌ"],m:1,i:0,id:"Cuaca itu dingin."}];
+const Bq=[
+{w:["البَحْرُ","عَمِيقٌ"],m:1,i:0,id:"Laut itu dalam."},
+{w:["جَاءَ","المُعَلِّمُ"],m:0,i:1,id:"Guru telah datang."},
+{w:["الوَرْدَةُ","جَمِيلَةٌ"],m:1,i:0,id:"Bunga mawar itu indah."},
+{w:["ذَهَبَ","الوَلَدُ","إِلَى","المَدْرَسَةِ"],m:0,i:1,id:"Anak itu pergi ke sekolah.",note:"إِلَى المَدْرَسَةِ"},
+{w:["الصِّدْقُ","فَضِيلَةٌ"],m:1,i:0,id:"Jujur itu keutamaan."},
+{w:["نَزَلَ","المَطَرُ"],m:0,i:1,id:"Hujan telah turun."},
+{w:["المُؤْمِنُ","صَابِرٌ"],m:1,i:0,id:"Mukmin itu sabar."},
+{w:["قَرَأَ","عَمْرٌو","الكِتَابَ"],m:0,i:1,id:"Amr membaca buku.",note:"الكِتَابَ"},
+{w:["الوَقْتُ","ثَمِينٌ"],m:1,i:0,id:"Waktu itu berharga."},
+{w:["يَكْتُبُ","الطَّالِبُ"],m:0,i:1,id:"Siswa itu menulis."},
+{w:["الأُسْتَاذُ","حَاضِرٌ"],m:1,i:0,id:"Ustadz hadir."},
+{w:["اللَّيْلُ","طَوِيلٌ"],m:1,i:0,id:"Malam itu panjang."},
+{w:["صَلَّى","الإِمَامُ"],m:0,i:1,id:"Imam telah shalat."},
+{w:["الجَنَّةُ","قَرِيبَةٌ"],m:1,i:0,id:"Surga itu dekat."},
+{w:["العَالِمُ","مُتَوَاضِعٌ"],m:1,i:0,id:"Orang berilmu itu rendah hati."}];
+A.forEach(q=>q.ask='m');Bq.forEach(q=>q.ask='i');
+const NAMES={musnad:'Tebak Musnad',ilaih:'Tebak Musnad Ilaih',campur:'Campur'};
+const TIME=15,LIVES=5;
+const $=id=>document.getElementById(id);
+let mode='musnad',Q=[],n=0,score=0,streak=0,best=0,right=0,lives=LIVES,relax=false,locked=true,tleft=TIME,t0=0,raf=0,lastTick=99,paused=false;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ===== audio: musik chiptune bernuansa timur tengah (tangga nada hijaz) dibuat langsung di halaman ===== */
+let ac=null,mg=null,sg=null,nb=null,musicOn=true,sfxOn=true,step=0,nextT=0,tmr=null,playing=false,intense=false;
+const ROOT=73.42,BPM=126,SIX=60/BPM/4;
+const f=(base,semi)=>base*Math.pow(2,semi/12);
+const BASS=[0,null,0,null,0,null,7,null,0,null,0,null,1,null,0,null, 5,null,5,null,5,null,4,null,0,null,0,null,7,null,8,7];
+const LEAD=[19,null,20,19,null,16,null,17, 19,null,24,null,22,null,20,19, 17,null,19,20,null,19,null,17, 16,null,13,null,16,null,12,null];
+function initAudio(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.55;mg.connect(ac.destination);sg=ac.createGain();sg.gain.value=.9;sg.connect(ac.destination);
+ nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
+function tone(fr,t,d,type,vol,dest,slide){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.03)}
+function noise(t,d,vol,hp,dest){const s=ac.createBufferSource(),g=ac.createGain(),fl=ac.createBiquadFilter();s.buffer=nb;fl.type='highpass';fl.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(dest);s.start(t);s.stop(t+d+.02)}
+function playStep(s,t){
+  if(s%4===0)tone(150,t,.16,'sine',.55,mg,40);
+  if(s%8===4)noise(t,.12,.28,1500,mg);
+  if(s%2===0||intense)noise(t,.035,s%2===0?.12:.06,7000,mg);
+  const b=BASS[s];if(b!==null)tone(f(ROOT,b),t,SIX*1.8,'triangle',.34,mg);
+  const l=LEAD[s];if(l!==null){tone(f(ROOT*2,l-12+12),t,SIX*1.6,'square',.07,mg);if(intense)tone(f(ROOT*4,l-12+12),t+SIX*.5,SIX,'square',.035,mg)}
+}
+function sched(){if(!ac)return;while(nextT<ac.currentTime+.18){playStep(step,nextT);nextT+=SIX;step=(step+1)%32}}
+function startMusic(){initAudio();if(!ac||!musicOn||playing)return;if(ac.state==='suspended')ac.resume();playing=true;step=0;nextT=ac.currentTime+.06;tmr=setInterval(sched,40)}
+function stopMusic(){playing=false;clearInterval(tmr)}
+function sfxPlay(kind){if(!sfxOn)return;initAudio();if(!ac)return;if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.01;
+ if(kind==='good'){tone(660,t,.12,'square',.12,sg);tone(880,t+.09,.12,'square',.12,sg);tone(1320,t+.18,.2,'square',.1,sg)}
+ else if(kind==='bad'){tone(220,t,.28,'sawtooth',.14,sg,90);tone(160,t+.12,.3,'sawtooth',.12,sg,60)}
+ else if(kind==='combo'){[523,659,784,1047,1319].forEach((q,k)=>tone(q,t+k*.06,.14,'square',.1,sg))}
+ else if(kind==='tick'){tone(1000,t,.06,'square',.08,sg)}
+ else if(kind==='tap'){tone(520,t,.05,'square',.06,sg)}
+ else if(kind==='win'){[523,659,784,1047,784,1047,1319].forEach((q,k)=>tone(q,t+k*.11,.2,'square',.12,sg))}
+ else if(kind==='over'){[392,330,262,196].forEach((q,k)=>tone(q,t+k*.18,.3,'triangle',.2,sg))}}
+/* ===== maskot santri ===== */
+function mascot(state){const mouth=state==='sad'?'<path d="M32 62Q45 52 58 62" stroke="#5a2b1a" stroke-width="4" fill="none" stroke-linecap="round"/>':state==='happy'?'<path d="M30 55Q45 72 60 55Z" fill="#5a2b1a"/>':'<path d="M34 59Q45 66 56 59" stroke="#5a2b1a" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ const eyes=state==='happy'?'<path d="M28 43Q34 36 40 43M50 43Q56 36 62 43" stroke="#2a1a12" stroke-width="4" fill="none" stroke-linecap="round"/>':state==='sad'?'<circle cx="34" cy="44" r="4.5" fill="#2a1a12"/><circle cx="56" cy="44" r="4.5" fill="#2a1a12"/><path d="M26 36L40 40M64 36L50 40" stroke="#2a1a12" stroke-width="3" stroke-linecap="round"/>':'<circle cx="34" cy="44" r="5" fill="#2a1a12"/><circle cx="56" cy="44" r="5" fill="#2a1a12"/><circle cx="35.5" cy="42.5" r="1.7" fill="#fff"/><circle cx="57.5" cy="42.5" r="1.7" fill="#fff"/>';
+ $('mas').innerHTML='<svg viewBox="0 0 90 90"><circle cx="45" cy="52" r="32" fill="#e8b48c" stroke="#8a5a3a" stroke-width="3"/><path d="M18 30Q18 8 45 8Q72 8 72 30L72 34L18 34Z" fill="#14161f" stroke="#ffd166" stroke-width="3"/><rect x="18" y="28" width="54" height="7" fill="#ffd166"/>'+eyes+mouth+'<circle cx="24" cy="56" r="5" fill="#ff9ec0" opacity=".55"/><circle cx="66" cy="56" r="5" fill="#ff9ec0" opacity=".55"/></svg>';
+ const m=$('mas');m.classList.remove('happy','sad');void m.offsetWidth;if(state==='happy'||state==='sad')m.classList.add(state)}
+/* ===== alur game ===== */
+function show(id){['menu','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0})}
+function bests(){['musnad','ilaih','campur'].forEach(m=>{const v=store.get('musnad_best_'+m);$('b_'+m).textContent=v?'Rekor '+v:''})}
+function hearts(){$('hearts').innerHTML=relax?'<span class="bg" style="font-size:13px;color:var(--ok)">SANTAI</span>':Array.from({length:LIVES},(_,k)=>'<svg class="heart'+(k<lives?'':' off')+'" viewBox="0 0 24 24"><path d="M12 21s-8-5.3-8-11a4.7 4.7 0 0 1 8-3.2A4.7 4.7 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>').join('')}
+function hud(){$('sc').innerHTML='<small>SKOR</small>'+score;$('stage').innerHTML='<b>STAGE</b>'+(Math.floor(n/5)+1);hearts();
+  const c=$('combo');c.innerHTML=streak>=2?'<span class="cb">COMBO x'+streak+'</span>':'';intense=streak>=3}
+function track(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+function start(m){track('mulai-'+m,'Mulai main: '+m);initAudio();mode=m;relax=$('relax').checked;store.set('musnad_relax',relax?'1':'0');Q=m==='musnad'?shuffle(A):m==='ilaih'?shuffle(Bq):shuffle(A.concat(Bq));n=0;score=0;streak=0;best=0;right=0;lives=LIVES;show('quiz');startMusic();render()}
+function render(){
+  const q=Q[n];locked=false;
+  $('cnt').textContent=(n+1)+'/'+Q.length;$('fill').style.width=(n/Q.length*100)+'%';hud();mascot('idle');
+  const ar=q.ask==='m'?'اَلْمُسْنَدُ':'اَلْمُسْنَدُ إِلَيْهِ';
+  $('ask').className='ask '+q.ask;$('ask').innerHTML='Ketuk kata yang menjadi<span class="ar">'+ar+'</span><small>'+(q.ask==='m'?'apa yang dikatakan tentang pokok':'pokok pembicaraan')+'</small>';
+  const wd=$('words');wd.innerHTML='';
+  q.w.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.i=i;b.innerHTML=t+'<span class="tag"></span>';b.addEventListener('click',()=>pick(i));wd.appendChild(b)});
+  $('tr').textContent=q.id;$('fb').classList.add('hidden');$('next').classList.add('hidden');$('hbox').classList.add('hidden');$('hbtn').classList.remove('hidden');
+  $('tmw').classList.toggle('hidden',relax);
+  cancelAnimationFrame(raf);if(!relax){tleft=TIME;t0=performance.now();lastTick=99;loop()}
+}
+function loop(){raf=requestAnimationFrame(loop);if(paused||locked)return;tleft=TIME-(performance.now()-t0)/1000;const r=Math.max(0,tleft/TIME);const b=$('tmf');b.style.transform='scaleX('+r+')';b.classList.toggle('low',tleft<5);
+  const s=Math.ceil(tleft);if(tleft<=3&&s!==lastTick&&s>0){lastTick=s;sfxPlay('tick')}
+  if(tleft<=0){cancelAnimationFrame(raf);pick(-1)}}
+function floatTxt(txt,neg){const e=document.createElement('div');e.className='fly bg'+(neg?' neg':'');e.textContent=txt;$('sent').appendChild(e);setTimeout(()=>e.remove(),1000)}
+function pick(i){
+  if(locked)return;locked=true;cancelAnimationFrame(raf);const q=Q[n],want=q.ask==='m'?q.m:q.i,ok=i===want,timeout=i===-1;
+  document.querySelectorAll('.chip').forEach(c=>{c.disabled=true;const k=+c.dataset.i,tag=c.querySelector('.tag');
+    if(k===q.m){tag.textContent='musnad';c.classList.add('show','mm')}if(k===q.i){tag.textContent='musnad ilaih';c.classList.add('show','ii')}
+    if(k===want)c.classList.add('right');else if(k===i&&!ok)c.classList.add('wrong');if(k!==q.m&&k!==q.i)c.classList.add('dim')});
+  let pts=0;
+  if(ok){streak++;right++;best=Math.max(best,streak);const tb=relax?0:Math.round(Math.max(0,tleft)*8);pts=Math.round((100+tb)*(1+Math.min(streak-1,4)*.25));score+=pts;
+    floatTxt('+'+pts);mascot('happy');sfxPlay(streak>=3?'combo':'good');if(streak>=5&&streak%5===0)burst()}
+  else{streak=0;if(!relax)lives--;floatTxt(timeout?'WAKTU HABIS':'MISS',true);mascot('sad');sfxPlay('bad');const a=$('sent');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+  hud();
+  const mi=q.w[q.i],m=q.w[q.m];
+  $('fb').className='fb '+(ok?'ok':'no');
+  $('fb').innerHTML='<h3 class="bg">'+(ok?(streak>=2?'Mantap! Combo x'+streak:'Tepat!'):(timeout?'Waktu habis':'Belum tepat'))+'</h3><p><span class="aq">'+mi+'</span> ialah musnad ilaih, karena dialah yang dibicarakan. <span class="aq">'+m+'</span> ialah musnad, karena itulah yang dikatakan tentangnya.</p>'+(q.note?'<p><span class="aq">'+q.note+'</span> hanya pelengkap, bukan musnad dan bukan musnad ilaih.</p>':'');
+  $('hbtn').classList.add('hidden');$('hbox').classList.add('hidden');
+  const over=lives<=0&&!relax;
+  $('next').textContent=over?'Lihat hasil':n===Q.length-1?'Lihat hasil':'Lanjut';$('next').dataset.over=over?'1':'';
+  $('next').classList.remove('hidden');$('fb').classList.remove('hidden');$('next').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function stars(k){$('stars').innerHTML=[0,1,2].map(i=>'<svg viewBox="0 0 24 24" class="'+(i<k?'on':'')+'" style="animation-delay:'+(i*.25)+'s"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>').join('')}
+function finish(over){
+  cancelAnimationFrame(raf);const done=n+1,tot=Q.length,acc=Math.round(right/Math.max(1,over?done:tot)*100);
+  const st=over?0:acc>=90?3:acc>=70?2:acc>=40?1:0;
+  const rank=over?'Game Over':acc===100?'Ahli Musnad':acc>=80?'Santri Jeli':acc>=60?'Santri Rajin':'Terus Berlatih';
+  track('selesai-'+mode,'Selesai: '+mode+' ('+rank+')');stars(st);$('rank').textContent=rank;$('rscore').textContent=score;$('rline').textContent=NAMES[mode]+': '+right+' dari '+(over?done:tot)+' soal benar'+(over?' (nyawa habis)':'');
+  $('r1').textContent=right;$('r2').textContent=best;$('r3').textContent=acc+'%';
+  const prev=+store.get('musnad_best_'+mode)||0;if(score>prev&&!relax)store.set('musnad_best_'+mode,String(score));
+  $('share').value='Aku dapat '+score+' poin ('+right+'/'+(over?done:tot)+' benar) di Musnad Quest, mode '+NAMES[mode]+'. '+rank+(st?' '+'*'.repeat(st):'')+'. Berani coba? @khalidmr_';
+  $('fill').style.width='100%';bests();show('result');
+  if(over)sfxPlay('over');else if(st>=2){burst();sfxPlay('win')}else sfxPlay('good')}
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<34;i++){const d=document.createElement('div');d.className='dot';d.style.left='50vw';d.style.top='38vh';d.style.background=['#ffd166','#7fdcff','#ff5d8f','#5be39a','#f6f1e4'][i%5];d.style.setProperty('--x',(Math.random()*560-280)+'px');d.style.setProperty('--y',(Math.random()*520-260)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}}
+$('next').addEventListener('click',()=>{sfxPlay('tap');if($('next').dataset.over==='1'||n>=Q.length-1)finish($('next').dataset.over==='1');else{n++;render()}});
+$('hbtn').addEventListener('click',()=>{$('hbox').classList.toggle('hidden')});
+$('quit').addEventListener('click',()=>{cancelAnimationFrame(raf);locked=true;stopMusic();bests();show('menu')});
+$('home').addEventListener('click',()=>{stopMusic();bests();show('menu')});
+$('again').addEventListener('click',()=>start(mode));
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{initAudio();sfxPlay('tap');start(b.dataset.mode)}));
+$('mus').addEventListener('click',()=>{musicOn=!musicOn;$('mus').setAttribute('aria-pressed',String(musicOn));if(musicOn){if(!$('quiz').classList.contains('hidden'))startMusic()}else stopMusic()});
+$('sfx').addEventListener('click',()=>{sfxOn=!sfxOn;$('sfx').setAttribute('aria-pressed',String(sfxOn))});
+$('copy').addEventListener('click',()=>{const t=$('share');t.select();const bt=$('copy');const ok=()=>{bt.textContent='Tersalin'};const no=()=>{bt.textContent='Teks sudah dipilih, salin manual'};try{navigator.clipboard.writeText(t.value).then(ok).catch(no)}catch(e){no()}setTimeout(()=>{bt.textContent='Salin hasil'},2200)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){paused=true;if(playing){stopMusic();playing=false;window._resume=true}}else{if(paused&&!locked)t0=performance.now()-(TIME-tleft)*1000;paused=false;if(window._resume&&musicOn&&!$('quiz').classList.contains('hidden')){window._resume=false;startMusic()}}});
+$('relax').checked=store.get('musnad_relax')==='1';
+bests();
+</script>
+</body>
+</html>
